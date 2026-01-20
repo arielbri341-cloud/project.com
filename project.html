@@ -1,0 +1,1213 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Views Services - Import/Export & Consulting Chine/Asie</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #FFD700;
+            --secondary-color: #FF6B35;
+            --dark-color: #1a1a1a;
+            --light-color: #f8f9fa;
+            --gradient: linear-gradient(135deg, #FFD700 0%, #FF6B35 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            color: var(--dark-color);
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-color) !important;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background: var(--gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, transparent 70%);
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(50px, 50px) rotate(180deg); }
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .btn-primary-custom {
+            background: var(--gradient);
+            border: none;
+            padding: 15px 40px;
+            font-weight: 600;
+            border-radius: 50px;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+        
+        .btn-outline-custom {
+            border: 2px solid var(--secondary-color);
+            padding: 15px 40px;
+            font-weight: 600;
+            border-radius: 50px;
+            color: var(--secondary-color);
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        
+        .btn-outline-custom:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Services Section */
+        .services-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s ease;
+            border: 1px solid #eee;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+        
+        .service-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .service-description {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* Questionnaire Section */
+        .questionnaire-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05) 0%, rgba(255, 107, 53, 0.05) 100%);
+        }
+        
+        .questionnaire-container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #eee;
+            z-index: 0;
+        }
+        
+        .step-indicator-progress {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            height: 2px;
+            background: var(--gradient);
+            z-index: 1;
+            transition: width 0.3s ease;
+        }
+        
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active {
+            background: var(--gradient);
+            color: white;
+            border-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+        
+        .step.completed {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .question-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .question-step.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 12px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+        }
+        
+        .service-checkbox {
+            display: none;
+        }
+        
+        .service-option {
+            display: block;
+            padding: 20px;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .service-option:hover {
+            border-color: var(--primary-color);
+            background: rgba(255, 215, 0, 0.05);
+        }
+        
+        .service-checkbox:checked + .service-option {
+            border-color: var(--primary-color);
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .btn-navigation {
+            margin-top: 30px;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+        }
+        
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-title {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary-color);
+            padding-left: 10px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            line-height: 40px;
+            text-align: center;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .questionnaire-container {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Summary Box */
+        .summary-box {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .summary-title {
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-label {
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .summary-value {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#accueil">
+                <i class="bi bi-eye"></i> MORE VIEWS SERVICES
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#accueil">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#questionnaire">Demander un devis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h1 class="hero-title">Votre Passerelle vers l'Asie</h1>
+                    <p class="hero-subtitle">Expertise en Import/Export, Sourcing et Consulting pour la Chine et l'Asie</p>
+                    <div class="mt-4">
+                        <a href="#questionnaire" class="btn btn-primary-custom me-3">
+                            <i class="bi bi-file-text"></i> Demander un devis
+                        </a>
+                        <a href="#services" class="btn btn-outline-custom">
+                            <i class="bi bi-arrow-down"></i> Découvrir
+                        </a>
+                    </div>
+                    
+                    <div class="mt-5">
+                        <div class="row">
+                            <div class="col-4">
+                                <h3 class="fw-bold" style="background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">10+</h3>
+                                <p class="text-muted">Ans d'expérience</p>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="fw-bold" style="background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">500+</h3>
+                                <p class="text-muted">Clients satisfaits</p>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="fw-bold" style="background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">24/7</h3>
+                                <p class="text-muted">Support client</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800" alt="Business" class="img-fluid rounded-4 shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Nos Services</h2>
+                <p class="text-muted mt-3">Des solutions complètes pour vos besoins commerciaux avec l'Asie</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <h3 class="service-title">Import</h3>
+                        <p class="service-description">Importation de produits depuis la Chine et l'Asie avec gestion complète de la logistique et des douanes.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-send"></i>
+                        </div>
+                        <h3 class="service-title">Export</h3>
+                        <p class="service-description">Exportation de vos produits vers les marchés asiatiques avec accompagnement personnalisé.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h3 class="service-title">Sourcing</h3>
+                        <p class="service-description">Recherche et sélection de fournisseurs fiables avec audit qualité et négociation des prix.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+                        <h3 class="service-title">Consulting</h3>
+                        <p class="service-description">Conseil stratégique pour développer votre activité en Chine et en Asie.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Questionnaire Section -->
+    <section id="questionnaire" class="questionnaire-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Demander un Devis</h2>
+                <p class="text-muted mt-3">Remplissez ce questionnaire pour recevoir une estimation personnalisée</p>
+            </div>
+            
+            <div class="questionnaire-container" data-aos="fade-up">
+                <!-- Step Indicator -->
+                <div class="step-indicator">
+                    <div class="step-indicator-progress" id="progressBar"></div>
+                    <div class="step active" data-step="1">1</div>
+                    <div class="step" data-step="2">2</div>
+                    <div class="step" data-step="3">3</div>
+                </div>
+                
+                <form id="quoteForm">
+                    <!-- Step 1: Service Selection -->
+                    <div class="question-step active" id="step1">
+                        <h3 class="mb-4">Étape 1 : Sélectionnez vos services</h3>
+                        <p class="text-muted mb-4">Vous pouvez sélectionner un ou plusieurs services</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="checkbox" id="service-import" class="service-checkbox" value="import">
+                                <label for="service-import" class="service-option">
+                                    <i class="bi bi-box-seam fs-2 d-block mb-2"></i>
+                                    <strong>Import</strong>
+                                </label>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="checkbox" id="service-export" class="service-checkbox" value="export">
+                                <label for="service-export" class="service-option">
+                                    <i class="bi bi-send fs-2 d-block mb-2"></i>
+                                    <strong>Export</strong>
+                                </label>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="checkbox" id="service-sourcing" class="service-checkbox" value="sourcing">
+                                <label for="service-sourcing" class="service-option">
+                                    <i class="bi bi-search fs-2 d-block mb-2"></i>
+                                    <strong>Sourcing Fournisseur</strong>
+                                </label>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="checkbox" id="service-consulting" class="service-checkbox" value="consulting">
+                                <label for="service-consulting" class="service-option">
+                                    <i class="bi bi-lightbulb fs-2 d-block mb-2"></i>
+                                    <strong>Consulting Stratégique</strong>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="btn-navigation">
+                            <button type="button" class="btn btn-primary-custom float-end" onclick="nextStep(2)">
+                                Suivant <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Service Details -->
+                    <div class="question-step" id="step2">
+                        <h3 class="mb-4">Étape 2 : Détails de votre projet</h3>
+                        
+                        <!-- Import/Export Questions -->
+                        <div id="importExportQuestions" style="display: none;">
+                            <h5 class="text-primary mb-3">Import / Export</h5>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Type de produit</label>
+                                <input type="text" class="form-control" id="productType" placeholder="Ex: Électronique, Textile, Alimentaire...">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Quantité estimée</label>
+                                <input type="text" class="form-control" id="quantity" placeholder="Ex: 1000 unités, 10 conteneurs...">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Pays d'origine / destination</label>
+                                <input type="text" class="form-control" id="country" placeholder="Ex: Chine, Vietnam, Thaïlande...">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Incoterm</label>
+                                <select class="form-select" id="incoterm">
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="EXW">EXW - Ex Works</option>
+                                    <option value="FOB">FOB - Free On Board</option>
+                                    <option value="CIF">CIF - Cost, Insurance and Freight</option>
+                                    <option value="DDP">DDP - Delivered Duty Paid</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Fréquence</label>
+                                <select class="form-select" id="frequency">
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="one-shot">Commande unique</option>
+                                    <option value="mensuel">Mensuel</option>
+                                    <option value="trimestriel">Trimestriel</option>
+                                    <option value="regulier">Régulier (à définir)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Budget estimé (USD)</label>
+                                <input type="text" class="form-control" id="budget" placeholder="Ex: 50000">
+                            </div>
+                            <hr class="my-4">
+                        </div>
+                        
+                        <!-- Sourcing Questions -->
+                        <div id="sourcingQuestions" style="display: none;">
+                            <h5 class="text-primary mb-3">Sourcing Fournisseur</h5>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Type de produit recherché</label>
+                                <input type="text" class="form-control" id="sourcingProduct" placeholder="Décrivez le produit recherché">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Niveau de qualité attendu</label>
+                                <select class="form-select" id="qualityLevel">
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="economique">Économique</option>
+                                    <option value="standard">Standard</option>
+                                    <option value="premium">Premium</option>
+                                    <option value="luxe">Luxe</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Certifications nécessaires</label>
+                                <input type="text" class="form-control" id="certifications" placeholder="Ex: CE, ISO, FDA...">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Volume souhaité</label>
+                                <input type="text" class="form-control" id="volume" placeholder="Ex: 5000 unités/mois">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Audit fournisseur nécessaire ?</label>
+                                <select class="form-select" id="audit">
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="oui">Oui</option>
+                                    <option value="non">Non</option>
+                                </select>
+                            </div>
+                            <hr class="my-4">
+                        </div>
+                        
+                        <!-- Consulting Questions -->
+                        <div id="consultingQuestions" style="display: none;">
+                            <h5 class="text-primary mb-3">Consulting Stratégique</h5>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Problématique principale</label>
+                                <textarea class="form-control" id="problematic" rows="3" placeholder="Décrivez votre besoin en consulting..."></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Durée estimée</label>
+                                <select class="form-select" id="duration">
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="1h">1 heure</option>
+                                    <option value="demi-journee">Demi-journée</option>
+                                    <option value="1-jour">1 jour</option>
+                                    <option value="mission-longue">Mission longue durée</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Urgence</label>
+                                <select class="form-select" id="urgency">
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="immediat">Immédiat (dans la semaine)</option>
+                                    <option value="court-terme">Court terme (1-2 semaines)</option>
+                                    <option value="moyen-terme">Moyen terme (1 mois)</option>
+                                    <option value="long-terme">Long terme (flexible)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="btn-navigation">
+                            <button type="button" class="btn btn-outline-custom" onclick="prevStep(1)">
+                                <i class="bi bi-arrow-left"></i> Précédent
+                            </button>
+                            <button type="button" class="btn btn-primary-custom float-end" onclick="nextStep(3)">
+                                Suivant <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Contact Information -->
+                    <div class="question-step" id="step3">
+                        <h3 class="mb-4">Étape 3 : Vos coordonnées</h3>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Nom de la société</label>
+                            <input type="text" class="form-control" id="company" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Pays</label>
+                            <input type="text" class="form-control" id="clientCountry" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Téléphone / WeChat</label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Langue souhaitée</label>
+                            <select class="form-select" id="language" required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="francais">Français</option>
+                                <option value="anglais">Anglais</option>
+                                <option value="chinois">Chinois</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Summary -->
+                        <div class="summary-box" id="summaryBox" style="display: none;">
+                            <h5 class="summary-title"><i class="bi bi-file-text"></i> Récapitulatif de votre demande</h5>
+                            <div id="summaryContent"></div>
+                        </div>
+                        
+                        <div class="btn-navigation">
+                            <button type="button" class="btn btn-outline-custom" onclick="prevStep(2)">
+                                <i class="bi bi-arrow-left"></i> Précédent
+                            </button>
+                            <button type="submit" class="btn btn-primary-custom float-end">
+                                <i class="bi bi-send"></i> Envoyer la demande
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Contactez-nous</h2>
+                <p class="text-muted mt-3">Nous sommes à votre écoute 24/7</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-wechat"></i>
+                        </div>
+                        <h4 class="contact-title">WeChat</h4>
+                        <p class="contact-info">Discutez avec nous sur WeChat</p>
+                        <a href="#" class="btn btn-light mt-3">Ouvrir WeChat</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-whatsapp"></i>
+                        </div>
+                        <h4 class="contact-title">WhatsApp</h4>
+                        <p class="contact-info">+225 07 07 37 57 20</p>
+                        <a href="https://wa.me/2250707375720" class="btn btn-light mt-3" target="_blank">Envoyer un message</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <h4 class="contact-title">Email</h4>
+                        <p class="contact-info">moreviewservice@outlook.com</p>
+                        <a href="mailto:moreviewservice@outlook.com" class="btn btn-light mt-3">Envoyer un email</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5" data-aos="fade-up">
+                <div class="card shadow-sm border-0 p-4">
+                    <h5 class="mb-3"><i class="bi bi-geo-alt"></i> Notre Adresse</h5>
+                    <p class="mb-2"><strong>More Views Services</strong></p>
+                    <p class="mb-2">Cocody, Riviera Palmeraie, i127</p>
+                    <p class="mb-2">08 BP 1815 Abidjan 08</p>
+                    <p class="mb-0">Côte d'Ivoire</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="footer-title">More Views Services</h4>
+                    <p class="text-white-50">Votre partenaire de confiance pour tous vos besoins d'import-export et de consulting en Asie.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-wechat"></i></a>
+                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 mb-4">
+                    <h5 class="footer-title">Services</h5>
+                    <a href="#" class="footer-link">Import</a>
+                    <a href="#" class="footer-link">Export</a>
+                    <a href="#" class="footer-link">Sourcing</a>
+                    <a href="#" class="footer-link">Consulting</a>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h5 class="footer-title">Liens Rapides</h5>
+                    <a href="#accueil" class="footer-link">Accueil</a>
+                    <a href="#services" class="footer-link">Nos Services</a>
+                    <a href="#questionnaire" class="footer-link">Demander un devis</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h5 class="footer-title">Contact</h5>
+                    <p class="text-white-50"><i class="bi bi-telephone"></i> +225 07 07 37 57 20</p>
+                    <p class="text-white-50"><i class="bi bi-envelope"></i> moreviewservice@outlook.com</p>
+                    <p class="text-white-50"><i class="bi bi-geo-alt"></i> Cocody, Riviera Palmeraie</p>
+                </div>
+            </div>
+            
+            <hr class="bg-white-50 mt-4">
+            
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-white-50 mb-0">&copy; 2026 More Views Services. Tous droits réservés.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="text-white-50 mb-0">Capital : 1.000.000 FCFA</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Questionnaire functionality
+        let currentStep = 1;
+        const totalSteps = 3;
+        
+        function updateStepIndicator() {
+            // Update progress bar
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Update step circles
+            document.querySelectorAll('.step').forEach((step, index) => {
+                const stepNum = index + 1;
+                step.classList.remove('active', 'completed');
+                
+                if (stepNum < currentStep) {
+                    step.classList.add('completed');
+                } else if (stepNum === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+        }
+        
+        function nextStep(step) {
+            // Validate current step
+            if (currentStep === 1) {
+                const checkedServices = document.querySelectorAll('.service-checkbox:checked');
+                if (checkedServices.length === 0) {
+                    alert('Veuillez sélectionner au moins un service');
+                    return;
+                }
+                
+                // Show relevant questions based on selected services
+                updateServiceQuestions();
+            }
+            
+            // Hide current step
+            document.getElementById('step' + currentStep).classList.remove('active');
+            
+            // Show next step
+            currentStep = step;
+            document.getElementById('step' + currentStep).classList.add('active');
+            
+            // Update step indicator
+            updateStepIndicator();
+            
+            // Generate summary on last step
+            if (currentStep === 3) {
+                generateSummary();
+            }
+            
+            // Scroll to top of questionnaire
+            document.getElementById('questionnaire').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function prevStep(step) {
+            document.getElementById('step' + currentStep).classList.remove('active');
+            currentStep = step;
+            document.getElementById('step' + currentStep).classList.add('active');
+            updateStepIndicator();
+            document.getElementById('questionnaire').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function updateServiceQuestions() {
+            const services = {
+                import: document.getElementById('service-import').checked,
+                export: document.getElementById('service-export').checked,
+                sourcing: document.getElementById('service-sourcing').checked,
+                consulting: document.getElementById('service-consulting').checked
+            };
+            
+            // Show/hide question sections
+            document.getElementById('importExportQuestions').style.display = 
+                (services.import || services.export) ? 'block' : 'none';
+            document.getElementById('sourcingQuestions').style.display = 
+                services.sourcing ? 'block' : 'none';
+            document.getElementById('consultingQuestions').style.display = 
+                services.consulting ? 'block' : 'none';
+        }
+        
+        function generateSummary() {
+            const services = [];
+            if (document.getElementById('service-import').checked) services.push('Import');
+            if (document.getElementById('service-export').checked) services.push('Export');
+            if (document.getElementById('service-sourcing').checked) services.push('Sourcing');
+            if (document.getElementById('service-consulting').checked) services.push('Consulting');
+            
+            let summaryHTML = '<div class="summary-item"><span class="summary-label">Services sélectionnés:</span><span class="summary-value">' + services.join(', ') + '</span></div>';
+            
+            // Add other details based on filled fields
+            const fields = [
+                { id: 'productType', label: 'Type de produit' },
+                { id: 'quantity', label: 'Quantité' },
+                { id: 'country', label: 'Pays' },
+                { id: 'budget', label: 'Budget estimé' },
+                { id: 'sourcingProduct', label: 'Produit recherché' },
+                { id: 'qualityLevel', label: 'Niveau de qualité' },
+                { id: 'problematic', label: 'Problématique' }
+            ];
+            
+            fields.forEach(field => {
+                const element = document.getElementById(field.id);
+                if (element && element.value) {
+                    summaryHTML += '<div class="summary-item"><span class="summary-label">' + field.label + ':</span><span class="summary-value">' + element.value + '</span></div>';
+                }
+            });
+            
+            document.getElementById('summaryContent').innerHTML = summaryHTML;
+            document.getElementById('summaryBox').style.display = 'block';
+        }
+        
+        // Form submission
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                services: [],
+                details: {},
+                contact: {
+                    company: document.getElementById('company').value,
+                    country: document.getElementById('clientCountry').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    language: document.getElementById('language').value
+                }
+            };
+            
+            // Collect selected services
+            if (document.getElementById('service-import').checked) formData.services.push('Import');
+            if (document.getElementById('service-export').checked) formData.services.push('Export');
+            if (document.getElementById('service-sourcing').checked) formData.services.push('Sourcing');
+            if (document.getElementById('service-consulting').checked) formData.services.push('Consulting');
+            
+            // Collect all form fields
+            const allFields = ['productType', 'quantity', 'country', 'incoterm', 'frequency', 'budget', 
+                             'sourcingProduct', 'qualityLevel', 'certifications', 'volume', 'audit',
+                             'problematic', 'duration', 'urgency'];
+            
+            allFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (element && element.value) {
+                    formData.details[field] = element.value;
+                }
+            });
+            
+            // In a real application, you would send this data to your server
+            console.log('Form data:', formData);
+            
+            // Show success message
+            alert('Merci ! Votre demande de devis a été envoyée avec succès. Nous vous contacterons dans les plus brefs délais.');
+            
+            // Reset form
+            this.reset();
+            currentStep = 1;
+            document.querySelectorAll('.question-step').forEach(step => step.classList.remove('active'));
+            document.getElementById('step1').classList.add('active');
+            updateStepIndicator();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Initialize step indicator
+        updateStepIndicator();
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
